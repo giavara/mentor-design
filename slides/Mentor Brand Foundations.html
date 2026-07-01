@@ -1,0 +1,392 @@
+<!doctype html>
+<!-- @dsCard group="Slides" name="Brand Foundations Deck" subtitle="11-slide design-system deck" viewport="1280x720" -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>mentor — Design System · Brand Foundations</title>
+<link rel="icon" href="assets/mentor-mark-black.svg" />
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+/* ---- Poppins (self-hosted from ../fonts) ---- */
+@font-face{font-family:'Poppins';font-weight:300;font-style:normal;font-display:swap;src:url('../fonts/Poppins-Light.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:400;font-style:normal;font-display:swap;src:url('../fonts/Poppins-Regular.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:500;font-style:normal;font-display:swap;src:url('../fonts/Poppins-Medium.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:600;font-style:normal;font-display:swap;src:url('../fonts/Poppins-SemiBold.ttf') format('truetype');}
+@font-face{font-family:'Poppins';font-weight:700;font-style:normal;font-display:swap;src:url('../fonts/Poppins-Bold.ttf') format('truetype');}
+
+:root{
+  --ink:#000000; --white:#FFFFFF; --orange:#FF7237;
+  --g050:#FAFAF8; --g100:#F4F4F1; --g150:#ECECE8; --g200:#E4E4DF; --g300:#C7C7C2;
+  --g400:#9A9A96; --g500:#6E6E6B; --g600:#4A4A48;
+  --success:#1F9D63; --success100:#E4F3EA; --warning:#E5A019; --warning100:#FBF0D6;
+  --danger:#E0474D; --danger100:#FBE6E7; --info:#6E6E6B; --info100:#F4F4F1;
+  --font:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;}
+deck-stage:not(:defined){visibility:hidden;}
+deck-stage{background:#000;}
+
+section{
+  font-family:var(--font); color:var(--ink); background:var(--white);
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+.pad{position:absolute; inset:0; padding:96px 110px; display:flex; flex-direction:column;}
+.dark{background:var(--ink); color:var(--white);}
+.paper{background:var(--g050);}
+.o{color:var(--orange);}
+
+/* type helpers */
+.eyebrow{font-size:21px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--g500);}
+.dark .eyebrow{color:rgba(255,255,255,.55);}
+.kicker{font-size:21px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);}
+h1{font-size:104px;line-height:1.0;letter-spacing:-0.03em;font-weight:600;margin:0;}
+h2{font-size:68px;line-height:1.05;letter-spacing:-0.025em;font-weight:600;margin:0;}
+h3{font-size:34px;line-height:1.15;letter-spacing:-0.01em;font-weight:600;margin:0;}
+.lead{font-size:30px;line-height:1.5;font-weight:400;color:var(--g600);max-width:30ch;}
+.dark .lead{color:rgba(255,255,255,.72);}
+.foot{position:absolute;left:110px;right:110px;bottom:54px;display:flex;align-items:center;justify-content:space-between;font-size:18px;color:var(--g400);}
+.dark .foot{color:rgba(255,255,255,.4);}
+.foot img{height:22px;display:block;}
+.num-badge{font-size:18px;font-weight:600;color:var(--g400);}
+
+/* cover */
+.cover-logo{height:88px;}
+.cover-mark{position:absolute;right:-120px;bottom:-140px;height:760px;opacity:.06;}
+
+/* generic grid header */
+.head{display:flex;flex-direction:column;gap:18px;margin-bottom:54px;}
+.head h2{max-width:24ch;}
+
+/* color slide */
+.swatches{display:flex;gap:26px;}
+.sw{flex:1;border-radius:10px;overflow:hidden;border:1px solid var(--g200);}
+.sw .chip{height:240px;}
+.sw .meta{padding:20px 22px;}
+.sw .meta b{font-size:26px;font-weight:600;display:block;}
+.sw .meta span{font-size:18px;color:var(--g400);}
+.ramp{display:flex;margin-top:30px;border-radius:10px;overflow:hidden;border:1px solid var(--g200);}
+.ramp div{flex:1;height:70px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;font-size:13px;color:var(--g500);font-weight:600;}
+.rule-row{display:flex;gap:16px;margin-top:34px;}
+.rule{flex:1;display:flex;gap:14px;align-items:flex-start;font-size:20px;line-height:1.45;color:var(--g600);}
+.rule .icon{color:var(--orange);flex:none;margin-top:2px;}
+
+/* type slide */
+.type-spec{display:flex;flex-direction:column;gap:30px;}
+.tspec-row{display:flex;align-items:baseline;gap:30px;border-bottom:1px solid var(--g200);padding-bottom:26px;}
+.tspec-row .tag{width:230px;flex:none;font-size:18px;color:var(--g400);font-weight:500;}
+.wt{display:flex;gap:44px;margin-top:8px;flex-wrap:wrap;}
+.wt span{font-size:30px;}
+.wt b{font-size:15px;color:var(--g400);font-weight:500;display:block;margin-top:2px;letter-spacing:.04em;}
+
+/* components slide */
+.comp-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px 64px;flex:1;align-content:start;}
+.comp h3{margin-bottom:26px;}
+.btnrow{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.btn{font-family:var(--font);font-weight:600;font-size:21px;border-radius:999px;padding:17px 34px;border:2px solid transparent;line-height:1;}
+.btn-primary{background:var(--orange);color:#fff;}
+.btn-primary.hover{filter:brightness(.9);}
+.btn-ghost{background:#fff;color:#000;border-color:#000;}
+.btn-ghost.inv{background:#000;color:#fff;}
+.btn-dis{background:var(--g200);color:var(--g400);}
+.badges{display:flex;gap:14px;flex-wrap:wrap;}
+.badge{display:inline-flex;align-items:center;gap:9px;font-size:20px;font-weight:600;padding:10px 20px;border-radius:999px;line-height:1;}
+.badge .icon svg{stroke-width:2.2;}
+.b-ok{background:var(--success100);color:#157A4E;}
+.b-warn{background:var(--warning100);color:#B5790A;}
+.b-err{background:var(--danger100);color:#C13238;}
+.b-info{background:var(--info100);color:var(--g600);}
+.field{max-width:440px;}
+.field label{display:block;font-size:18px;font-weight:600;color:var(--g600);margin-bottom:10px;}
+.field .inp{width:100%;font-family:var(--font);font-size:21px;padding:17px 20px;border:1px solid var(--g300);border-radius:10px;color:#000;background:#fff;}
+.field .inp.focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,114,55,.3);}
+.field .hint{font-size:16px;color:var(--g400);margin-top:10px;}
+
+/* data slide */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+.kpi{background:#fff;border-radius:12px;padding:34px 36px;}
+.paper .kpi{background:#fff;}
+.kpi .ktop{display:flex;align-items:center;justify-content:space-between;}
+.kpi .klabel{font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:#000;}
+.kpi .kic{color:#000;}
+.kpi .kval{font-size:64px;font-weight:600;letter-spacing:-0.02em;margin-top:22px;font-variant-numeric:tabular-nums;line-height:1;}
+.kpi .kdelta{display:inline-flex;align-items:center;gap:6px;font-size:22px;font-weight:600;margin-top:16px;}
+.kpi .kdelta.up{color:#157A4E;}
+.kpi .kdelta.down{color:#C13238;}
+.chartcard{margin-top:30px;background:#fff;border-radius:12px;padding:34px 38px;flex:1;display:flex;flex-direction:column;}
+.chartcard .ctitle{font-size:24px;font-weight:600;margin-bottom:6px;}
+.chartcard .csub{font-size:18px;color:var(--g400);margin-bottom:20px;}
+.legend{display:flex;gap:30px;margin-top:18px;}
+.legend span{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:500;color:var(--g600);}
+.legend i{width:16px;height:16px;border-radius:5px;}
+
+/* product slide */
+.prod{display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;flex:1;align-items:center;}
+.prod-copy .eyebrow{margin-bottom:22px;}
+.prod-copy h2{margin-bottom:24px;}
+.prod-list{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-direction:column;gap:18px;}
+.prod-list li{display:flex;gap:14px;align-items:flex-start;font-size:22px;line-height:1.4;color:var(--g600);}
+.dark .prod-list li{color:rgba(255,255,255,.75);}
+.prod-list .icon{color:var(--orange);flex:none;margin-top:2px;}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--g200);background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.18);}
+.dark .shot{border-color:#222;}
+.shot img{width:100%;display:block;}
+.shot-ph{aspect-ratio:16/10;background:var(--g050);display:grid;place-items:center;}
+
+/* close */
+.close-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.close-wrap h2{font-size:92px;max-width:18ch;}
+
+/* Content is always fully opaque; entrance is transform-only so frozen/print/PPTX never hides it. */
+@media (prefers-reduced-motion:no-preference){
+  [data-deck-active] .anim{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;}
+  [data-deck-active] .anim:nth-child(2){animation-delay:.05s;}
+  [data-deck-active] .anim:nth-child(3){animation-delay:.1s;}
+  [data-deck-active] .anim:nth-child(4){animation-delay:.15s;}
+}
+@keyframes rise{from{transform:translateY(16px);}to{transform:none;}}
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- 1 · COVER -->
+  <section class="dark" data-label="Cover">
+    <div class="pad">
+      <img class="cover-mark" src="assets/mentor-mark-white.svg" alt="" />
+      <img class="cover-logo anim" src="assets/mentor-logo-white-dot.svg" alt="mentor" style="align-self:flex-start;" />
+      <div style="flex:1;"></div>
+      <div class="eyebrow anim" style="margin-bottom:26px;">Design System</div>
+      <h1 class="anim">Brand<br>Foundations<span class="o">.</span></h1>
+      <p class="lead anim" style="margin-top:34px;">The visual language uniting our consulting brand with the MarketForce platform.</p>
+    </div>
+    <div class="foot"><span>marketplace-mentor.com</span><span>v1.0 · 2026</span></div>
+  </section>
+
+  <!-- 2 · POSITIONING -->
+  <section class="dark" data-label="Positioning">
+    <div class="pad" style="justify-content:center;">
+      <div class="kicker anim o" style="margin-bottom:34px;">Positioning</div>
+      <h2 class="anim" style="font-size:96px;max-width:17ch;">Crescita nei marketplace, senza fumo<span class="o">.</span></h2>
+      <p class="lead anim" style="margin-top:40px;max-width:46ch;font-size:32px;">Operational partners for Italian brands going global. Authority, analytical clarity, pragmatism — technological yet human.</p>
+    </div>
+    <div class="foot"><img src="assets/mentor-logo-white-dot.svg" alt="mentor" /><span class="num-badge">02</span></div>
+  </section>
+
+  <!-- 3 · LOGO -->
+  <section data-label="Logo">
+    <div class="pad">
+      <div class="head">
+        <span class="eyebrow anim">Identity</span>
+        <h2 class="anim">The wordmark &amp; the mark.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1;">
+        <div class="anim" style="background:var(--g050);border:1px solid var(--g200);border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <img src="assets/mentor-logo-black-dot.svg" style="width:62%;" alt="mentor" />
+        </div>
+        <div class="anim" style="background:#000;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+          <img src="assets/mentor-logo-white-dot.svg" style="width:62%;" alt="mentor" />
+        </div>
+      </div>
+      <div class="rule-row" style="margin-top:40px;">
+        <div class="rule anim"><span class="icon" data-lucide="circle-dot"></span><div>The terminal <b style="color:#000;font-weight:600">dot</b> is always <span class="o" style="font-weight:600">orange</span> — a full stop, a finished statement.</div></div>
+        <div class="rule anim"><span class="icon" data-lucide="hexagon"></span><div>The hexagon <b style="color:#000;font-weight:600">"m."</b> mark is <b style="color:#000;font-weight:600">only ever black or white</b> — never orange.</div></div>
+        <div class="rule anim"><span class="icon" data-lucide="type"></span><div>Name is set <b style="color:#000;font-weight:600">lowercase</b> — <i>mentor</i> — even at the start of a sentence.</div></div>
+      </div>
+    </div>
+    <div class="foot"><span>Logo</span><span class="num-badge">03</span></div>
+  </section>
+
+  <!-- 4 · COLOR -->
+  <section data-label="Color">
+    <div class="pad">
+      <div class="head">
+        <span class="eyebrow anim">Foundations</span>
+        <h2 class="anim">Monochrome, with one hot accent.</h2>
+      </div>
+      <div class="swatches anim">
+        <div class="sw"><div class="chip" style="background:#000;"></div><div class="meta"><b>Ink</b><span>#000000</span></div></div>
+        <div class="sw"><div class="chip" style="background:#fff;border-bottom:1px solid var(--g200);"></div><div class="meta"><b>White</b><span>#FFFFFF</span></div></div>
+        <div class="sw"><div class="chip" style="background:var(--orange);"></div><div class="meta"><b>Orange · accent</b><span>#FF7237</span></div></div>
+      </div>
+      <div class="ramp anim">
+        <div style="background:#000;color:#fff;">900</div><div style="background:#262625;color:#fff;">700</div><div style="background:#4A4A48;color:#fff;">600</div><div style="background:#6E6E6B;color:#fff;">500</div><div style="background:#9A9A96;">400</div><div style="background:#C7C7C2;">300</div><div style="background:#E4E4DF;">200</div><div style="background:#F4F4F1;">100</div><div style="background:#FAFAF8;">050</div>
+      </div>
+      <div class="rule-row">
+        <div class="rule anim"><span class="icon" data-lucide="droplet"></span><div>Orange is a <b style="color:#000;font-weight:600">single shade</b> — no tints, no darker variants. Hover &amp; press darken via brightness.</div></div>
+        <div class="rule anim"><span class="icon" data-lucide="ratio"></span><div>If orange fills more than <b style="color:#000;font-weight:600">~10%</b> of a frame, it's wrong.</div></div>
+        <div class="rule anim"><span class="icon" data-lucide="palette"></span><div>The neutral ramp is <b style="color:#000;font-weight:600">structural only</b> — chrome, borders, tables.</div></div>
+      </div>
+    </div>
+    <div class="foot"><span>Color</span><span class="num-badge">04</span></div>
+  </section>
+
+  <!-- 5 · TYPE -->
+  <section data-label="Typography">
+    <div class="pad">
+      <div class="head">
+        <span class="eyebrow anim">Foundations</span>
+        <h2 class="anim">Poppins, end to end.</h2>
+      </div>
+      <div class="type-spec">
+        <div class="tspec-row anim"><div class="tag">Display · 600</div><div style="font-size:80px;font-weight:600;letter-spacing:-0.03em;line-height:1;">Crescita senza fumo<span class="o">.</span></div></div>
+        <div class="tspec-row anim"><div class="tag">Heading · 600</div><div style="font-size:46px;font-weight:600;letter-spacing:-0.02em;">Dashboard veramente utili</div></div>
+        <div class="tspec-row anim"><div class="tag">Body · 400</div><div style="font-size:26px;font-weight:400;color:var(--g600);max-width:30ch;">Gestiamo i marketplace come tuoi partner, da un'unica piattaforma.</div></div>
+        <div class="tspec-row anim" style="border-bottom:none;"><div class="tag">Weights</div>
+          <div class="wt">
+            <span style="font-weight:300;">Light<b>300</b></span>
+            <span style="font-weight:400;">Regular<b>400</b></span>
+            <span style="font-weight:500;">Medium<b>500</b></span>
+            <span style="font-weight:600;">SemiBold<b>600</b></span>
+            <span style="font-weight:700;">Bold<b>700</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Typography</span><span class="num-badge">05</span></div>
+  </section>
+
+  <!-- 6 · COMPONENTS -->
+  <section class="paper" data-label="Components">
+    <div class="pad">
+      <div class="head">
+        <span class="eyebrow anim">Building blocks</span>
+        <h2 class="anim">Components.</h2>
+      </div>
+      <div class="comp-grid">
+        <div class="comp anim">
+          <h3>Buttons · pill</h3>
+          <div class="btnrow">
+            <button class="btn btn-primary">Parla con un Mentor</button>
+            <button class="btn btn-primary hover">Hover</button>
+            <button class="btn btn-dis">Disabled</button>
+          </div>
+          <div class="btnrow" style="margin-top:18px;">
+            <button class="btn btn-ghost">Scopri di più</button>
+            <button class="btn btn-ghost inv">Hover</button>
+          </div>
+        </div>
+        <div class="comp anim">
+          <h3>Status badges</h3>
+          <div class="badges">
+            <span class="badge b-ok"><span class="icon" data-lucide="trending-up"></span>Vendite +18%</span>
+            <span class="badge b-warn"><span class="icon" data-lucide="alert-triangle"></span>Stock basso</span>
+          </div>
+          <div class="badges" style="margin-top:16px;">
+            <span class="badge b-err"><span class="icon" data-lucide="x-circle"></span>Errore inventario</span>
+            <span class="badge b-info"><span class="icon" data-lucide="clock"></span>In revisione</span>
+          </div>
+        </div>
+        <div class="comp anim">
+          <h3>Input · default</h3>
+          <div class="field">
+            <label>Email di lavoro</label>
+            <input class="inp" value="nome@brand.it" readonly />
+            <div class="hint">Hairline border · 8px radius</div>
+          </div>
+        </div>
+        <div class="comp anim">
+          <h3>Input · focus</h3>
+          <div class="field">
+            <label>Email di lavoro</label>
+            <input class="inp focus" value="marco@legami.it" readonly />
+            <div class="hint">Orange focus ring</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Components</span><span class="num-badge">06</span></div>
+  </section>
+
+  <!-- 7 · DATA VIZ -->
+  <section class="paper" data-label="Data">
+    <div class="pad">
+      <div class="head">
+        <span class="eyebrow anim">MarketForce</span>
+        <h2 class="anim">Data, made legible.</h2>
+      </div>
+      <div class="kpis anim">
+        <div class="kpi"><div class="ktop"><span class="klabel">Vendite</span><span class="kic icon" data-lucide="euro"></span></div><div class="kval">€ 1.284.500</div><div class="kdelta up"><span class="icon" data-lucide="arrow-up-right"></span>+18,4%</div></div>
+        <div class="kpi"><div class="ktop"><span class="klabel">Margine</span><span class="kic icon" data-lucide="percent"></span></div><div class="kval">31,2%</div><div class="kdelta up"><span class="icon" data-lucide="arrow-up-right"></span>+2,1 pt</div></div>
+        <div class="kpi"><div class="ktop"><span class="klabel">Resi</span><span class="kic icon" data-lucide="rotate-ccw"></span></div><div class="kval">4,7%</div><div class="kdelta down"><span class="icon" data-lucide="arrow-up-right"></span>+0,8 pt</div></div>
+      </div>
+      <div class="chartcard anim">
+        <div class="ctitle">Andamento vendite</div>
+        <div class="csub">Ricavi mensili · anno corrente vs precedente</div>
+        <svg viewBox="0 0 1640 300" width="100%" style="flex:1;" preserveAspectRatio="none">
+          <defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF7237" stop-opacity="0.16"/><stop offset="100%" stop-color="#FF7237" stop-opacity="0"/></linearGradient></defs>
+          <line x1="0" y1="75" x2="1640" y2="75" stroke="#E4E4DF"/><line x1="0" y1="150" x2="1640" y2="150" stroke="#E4E4DF"/><line x1="0" y1="225" x2="1640" y2="225" stroke="#E4E4DF"/>
+          <path d="M0,210 L149,188 L298,150 L447,165 L596,120 L745,96 L894,78 L1043,104 L1192,60 L1341,40 L1490,18 L1640,4 L1640,300 L0,300 Z" fill="url(#ar)"/>
+          <polyline points="0,228 149,218 298,200 447,192 596,178 745,160 894,150 1043,158 1192,128 1341,110 1490,82 1640,60" fill="none" stroke="#C7C7C2" stroke-width="3" stroke-dasharray="8 8"/>
+          <polyline points="0,210 149,188 298,150 447,165 596,120 745,96 894,78 1043,104 1192,60 1341,40 1490,18 1640,4" fill="none" stroke="#FF7237" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        <div class="legend"><span><i style="background:#FF7237;"></i>Anno corrente</span><span><i style="background:#C7C7C2;"></i>Anno precedente</span></div>
+      </div>
+    </div>
+    <div class="foot"><span>Data visualization</span><span class="num-badge">07</span></div>
+  </section>
+
+  <!-- 8 · PRODUCT: MARKETFORCE -->
+  <section class="dark" data-label="MarketForce">
+    <div class="pad">
+      <div class="prod">
+        <div class="prod-copy">
+          <div class="eyebrow anim o">Platform</div>
+          <h2 class="anim">MarketForce.</h2>
+          <p class="lead anim" style="max-width:26ch;">Every sales channel commanded from a single, data-dense dashboard.</p>
+          <ul class="prod-list anim">
+            <li><span class="icon" data-lucide="layout-dashboard"></span>Dashboard veramente utili</li>
+            <li><span class="icon" data-lucide="layers"></span>Controllo cataloghi e inventari</li>
+            <li><span class="icon" data-lucide="gauge"></span>Centrale di comando unica</li>
+          </ul>
+        </div>
+        <div class="shot anim"><div class="shot-ph"><img src="assets/mentor-mark-white.svg" style="width:120px;opacity:.4;filter:grayscale(1);" alt="" /></div></div>
+      </div>
+    </div>
+    <div class="foot"><img src="assets/mentor-logo-white-dot.svg" alt="mentor" /><span class="num-badge">08</span></div>
+  </section>
+
+  <!-- 9 · PRODUCT: AGENCY SITE -->
+  <section data-label="Agency">
+    <div class="pad">
+      <div class="prod">
+        <div class="shot anim" style="box-shadow:0 30px 80px rgba(0,0,0,.12);"><div class="shot-ph" style="background:#000;"><img src="assets/mentor-logo-white-dot.svg" style="width:46%;" alt="mentor" /></div></div>
+        <div class="prod-copy">
+          <div class="eyebrow anim">Marketing</div>
+          <h2 class="anim">The agency site.</h2>
+          <p class="lead anim" style="max-width:28ch;">Full-bleed black heroes, generous whitespace, one orange accent — editorial and confident.</p>
+          <ul class="prod-list anim">
+            <li><span class="icon" data-lucide="megaphone"></span>Positioning senza fumo</li>
+            <li><span class="icon" data-lucide="globe"></span>+11 paesi · +300 mln di vendite</li>
+            <li><span class="icon" data-lucide="quote"></span>Casi di successo &amp; testimonianze</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Product surfaces</span><span class="num-badge">09</span></div>
+  </section>
+
+  <!-- 10 · CLOSE -->
+  <section class="dark" data-label="Close">
+    <img class="cover-mark" src="assets/mentor-mark-white.svg" alt="" />
+    <div class="pad">
+      <div class="close-wrap">
+        <div class="kicker anim o" style="margin-bottom:34px;">Una sola promessa</div>
+        <h2 class="anim">Crescita nei marketplace, senza fumo<span class="o">.</span></h2>
+        <div class="anim" style="margin-top:56px;"><img src="assets/mentor-logo-white-dot.svg" style="height:54px;" alt="mentor" /></div>
+      </div>
+    </div>
+    <div class="foot"><span>marketplace-mentor.com</span><span class="num-badge">10</span></div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+<script>
+  function paint(){ if(window.lucide){ lucide.createIcons(); } }
+  paint();
+  document.querySelector('deck-stage')?.addEventListener('slidechange', paint);
+  window.addEventListener('load', paint);
+</script>
+</body>
+</html>

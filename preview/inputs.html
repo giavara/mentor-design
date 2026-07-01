@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Form Inputs" subtitle="Default · focus · error" viewport="700x160" --><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;font-family:var(--font-sans);background:#fff;color:#000;padding:24px 32px;display:flex;gap:28px;flex-wrap:wrap;}
+  .field{width:230px;}
+  label{display:block;font-size:12px;font-weight:600;color:var(--gray-600);margin-bottom:6px;}
+  .inp{width:100%;box-sizing:border-box;font-family:var(--font-sans);font-size:14px;padding:11px 13px;border:1px solid var(--gray-300);border-radius:var(--radius-sm);background:#fff;color:#000;}
+  .inp::placeholder{color:var(--gray-400);}
+  .inp.focus{border-color:var(--brand-orange);box-shadow:var(--shadow-focus);outline:none;}
+  .inp.err{border-color:var(--danger-500);box-shadow:0 0 0 3px rgba(224,71,77,.18);}
+  .hint{font-size:11px;margin-top:5px;}
+  .hint.e{color:var(--danger-700);}
+  .hint.n{color:var(--gray-400);}
+</style></head><body>
+  <div class="field">
+    <label>Email di lavoro</label>
+    <input class="inp" placeholder="nome@brand.it">
+    <div class="hint n">Default · hairline border</div>
+  </div>
+  <div class="field">
+    <label>Email di lavoro</label>
+    <input class="inp focus" value="marco@legami.it">
+    <div class="hint n">Focus · orange ring</div>
+  </div>
+  <div class="field">
+    <label>Email di lavoro</label>
+    <input class="inp err" value="marco@legami">
+    <div class="hint e">Inserisci un indirizzo valido</div>
+  </div>
+</body></html>

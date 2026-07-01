@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Buttons" subtitle="Primary & outline · all states" viewport="700x190" --><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;font-family:var(--font-sans);background:#fff;color:#000;padding:26px 20px;}
+  .grid{display:grid;grid-template-columns:auto auto auto auto;gap:14px 10px;align-items:center;width:max-content;}
+  .h{font:var(--text-caption);color:var(--gray-400);text-transform:uppercase;letter-spacing:.08em;}
+  .btn{font-family:var(--font-sans);font-weight:600;font-size:13px;border-radius:var(--radius-pill);padding:11px 16px;border:1.5px solid transparent;cursor:pointer;line-height:1;white-space:nowrap;}
+  /* primary */
+  .p{background:var(--brand-orange);color:#fff;}
+  .p.hover{background:var(--brand-orange);filter:brightness(.92);}
+  .p.active{background:var(--brand-orange);filter:brightness(.82);transform:translateY(1px);}
+  .p.dis{background:var(--gray-200);color:var(--gray-400);cursor:not-allowed;}
+  /* secondary outline */
+  .s{background:#fff;color:#000;border-color:#000;}
+  .s.hover{background:#000;color:#fff;}
+  .s.active{background:var(--ink-800);color:#fff;transform:translateY(1px);}
+  .s.dis{border-color:var(--gray-200);color:var(--gray-400);cursor:not-allowed;}
+</style></head><body>
+  <div class="grid">
+    <span class="h">Default</span><span class="h">Hover</span><span class="h">Active</span><span class="h">Disabled</span>
+    <button class="btn p">Parla con un Mentor</button>
+    <button class="btn p hover">Parla con un Mentor</button>
+    <button class="btn p active">Parla con un Mentor</button>
+    <button class="btn p dis">Parla con un Mentor</button>
+    <button class="btn s">Scopri di più</button>
+    <button class="btn s hover">Scopri di più</button>
+    <button class="btn s active">Scopri di più</button>
+    <button class="btn s dis">Scopri di più</button>
+  </div>
+</body></html>

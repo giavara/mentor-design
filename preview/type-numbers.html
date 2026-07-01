@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- @dsCard group="Type" name="Tabular Numbers" subtitle="KPI figures + tabular alignment" viewport="700x175" --><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;font-family:var(--font-sans);background:#fff;color:#000;padding:26px 32px;display:flex;gap:48px;align-items:center;}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:'tnum' 1;}
+  .big{font-weight:600;font-size:54px;letter-spacing:-0.02em;line-height:1;}
+  .delta{display:inline-flex;align-items:center;gap:3px;font-weight:600;font-size:14px;color:var(--success-700);}
+  .tag{font:var(--text-caption);color:var(--gray-400);margin-bottom:8px;text-transform:uppercase;letter-spacing:.1em;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px;font-size:18px;font-weight:500;}
+</style></head><body>
+  <div>
+    <div class="tag">Display figure · tabular</div>
+    <div class="big num">€ 1.284.500,00</div>
+    <div style="margin-top:8px;"><span class="delta num">▲ +18,4%</span> <span style="font:var(--text-caption);color:var(--gray-400)">vs. mese prec.</span></div>
+  </div>
+  <div>
+    <div class="tag">Tabular alignment</div>
+    <div class="grid num">
+      <span>1.204</span><span>€ 84,90</span>
+      <span>987</span><span>€ 1.120,50</span>
+      <span>42</span><span>€ 9,99</span>
+    </div>
+  </div>
+</body></html>

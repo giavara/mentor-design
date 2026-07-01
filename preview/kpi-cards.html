@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="KPI Cards" subtitle="MarketForce summary metrics" viewport="700x185" --><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  body{margin:0;font-family:var(--font-sans);background:#fff;color:#000;padding:24px 32px;}
+  .row{display:flex;gap:16px;}
+  .card{flex:1;background:#fff;border-radius:var(--radius-sm);padding:18px 18px 16px;}
+  .top{display:flex;align-items:center;justify-content:space-between;}
+  .label{font-size:12.5px;font-weight:600;color:#000;text-transform:uppercase;letter-spacing:.05em;}
+  .ic{width:30px;height:30px;display:grid;place-items:center;color:#000;}
+  .ic svg{width:17px;height:17px;}
+  .val{font-size:29px;font-weight:600;letter-spacing:-0.02em;margin:12px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .delta{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:600;margin-top:6px;white-space:nowrap;}
+  .delta svg{width:14px;height:14px;}
+  .up{color:var(--success-700);}
+  .down{color:var(--danger-700);}
+  .sub{font-size:12px;color:var(--gray-400);margin-left:4px;font-weight:400;}
+</style></head><body>
+  <div class="row">
+    <div class="card">
+      <div class="top"><span class="label">Vendite</span><span class="ic"><i data-lucide="euro"></i></span></div>
+      <div class="val">€ 1.284.500</div>
+      <div class="delta up"><i data-lucide="arrow-up-right"></i>+18,4%<span class="sub">vs. mese prec.</span></div>
+    </div>
+    <div class="card">
+      <div class="top"><span class="label">Margine</span><span class="ic"><i data-lucide="percent"></i></span></div>
+      <div class="val">31,2%</div>
+      <div class="delta up"><i data-lucide="arrow-up-right"></i>+2,1 pt</div>
+    </div>
+    <div class="card">
+      <div class="top"><span class="label">Resi</span><span class="ic"><i data-lucide="rotate-ccw"></i></span></div>
+      <div class="val">4,7%</div>
+      <div class="delta down"><i data-lucide="arrow-up-right"></i>+0,8 pt</div>
+    </div>
+  </div>
+  <script>lucide.createIcons();</script>
+</body></html>

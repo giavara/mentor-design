@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- @dsCard group="Colors" name="Semantic / Status" subtitle="Success · warning · danger · info" viewport="700x195" --><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body{margin:0;font-family:var(--font-sans);background:#fff;color:#000;padding:26px 32px;}
+  .note{font:var(--text-caption);color:var(--gray-400);margin-bottom:14px;}
+  .row{display:flex;gap:14px;}
+  .sw{flex:1;border:1px solid var(--gray-200);border-radius:var(--radius-sm);overflow:hidden;}
+  .chip{height:40px;}
+  .tint{height:22px;}
+  .meta{padding:8px 10px;}
+  .meta b{font-size:12px;font-weight:600;display:block;}
+  .meta span{font-size:10px;color:var(--gray-400);}
+</style></head><body>
+  <div class="note">Semantic / status — muted & analytical so orange stays loudest. Each has a 500 (solid) + 100 (tint).</div>
+  <div class="row">
+    <div class="sw"><div class="chip" style="background:#1F9D63"></div><div class="tint" style="background:#E4F3EA"></div><div class="meta"><b>Success</b><span>sales up · in-stock</span></div></div>
+    <div class="sw"><div class="chip" style="background:#E5A019"></div><div class="tint" style="background:#FBF0D6"></div><div class="meta"><b>Warning</b><span>low stock</span></div></div>
+    <div class="sw"><div class="chip" style="background:#E0474D"></div><div class="tint" style="background:#FBE6E7"></div><div class="meta"><b>Danger</b><span>error · sales down</span></div></div>
+    <div class="sw"><div class="chip" style="background:#C7C7C2"></div><div class="tint" style="background:#F4F4F1"></div><div class="meta"><b>Info</b><span>neutral note</span></div></div>
+  </div>
+</body></html>
